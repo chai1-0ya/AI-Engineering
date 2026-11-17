@@ -226,3 +226,6 @@ __marimo__/
 # IDE settings
 .vscode/
 .idea/
+
+# Generated CLI output
+output.json

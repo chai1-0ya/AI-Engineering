@@ -1,0 +1,4 @@
+provider=google_genai
+model_name=gemini-3.1-flash-lite
+temperature = 0.7
+invalid_line_without_equals
