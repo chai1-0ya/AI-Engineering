@@ -1,5 +1,5 @@
-
 [tool.ruff]
+src = ["src", "tests"]
 line-length = 88
 target-version = "py312"
 
@@ -19,6 +19,10 @@ build-backend = "setuptools.build_meta"
 name = "ai-engineering"
 version = "0.1.0"
 requires-python = ">=3.12"
+dependencies = [
+    "requests",
+    "python-dotenv",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

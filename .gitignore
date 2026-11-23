@@ -220,8 +220,9 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Environment variable templates
-.env.* 
-!.env.example      
+.env
+.env.*
+!.env.example
 
 # IDE settings
 .vscode/
