@@ -1,0 +1,79 @@
+{
+    "run_timestamp": "2026-11-23T12:20:21.587290+00:00",
+    "model": "gemini-3.1-flash-lite",
+    "generation_settings": {
+        "temperature": "provider default",
+        "max_output_tokens": "provider default"
+    },
+    "experiments": [
+        {
+            "experiment_name": "simple",
+            "prompt": "\n    Summarize this customer feedback:\n\n    \nThe product quality is good, but delivery was delayed.\nCustomer support was helpful, although the packaging was damaged.\n\n    ",
+            "response": "Here is a summary of the feedback:\n\nThe customer is satisfied with the product quality and support team but experienced issues with delivery delays and damaged packaging.",
+            "usage": {
+                "promptTokenCount": 36,
+                "candidatesTokenCount": 30,
+                "totalTokenCount": 66,
+                "promptTokensDetails": [
+                    {
+                        "modality": "TEXT",
+                        "tokenCount": 36
+                    }
+                ],
+                "serviceTier": "standard"
+            },
+            "latency_seconds": 33.256,
+            "prompt_tokens": 36,
+            "output_tokens": 30,
+            "total_tokens": 66,
+            "cost_proxy": 66,
+            "observations": "Generated a concise summary identifying positive and negative feedback. No separate recommendations."
+        },
+        {
+            "experiment_name": "detailed",
+            "prompt": "\n    You are a customer experience analyst.\n    Summarize this feedback and identify the positive\n    and negative points.\n\n    Customer feedback:\n    \nThe product quality is good, but delivery was delayed.\nCustomer support was helpful, although the packaging was damaged.\n\n    ",
+            "response": "### **Customer Experience Summary**\nThe customer had a mixed experience; while they were satisfied with the core product and the quality of human interaction, their overall journey was negatively impacted by logistical and fulfillment issues.\n\n---\n\n### **Breakdown of Feedback**\n\n#### **Positive Points**\n*   **Product Quality:** The customer is satisfied with the item received.\n*   **Customer Support:** The service team was effective and helpful in addressing the customer's needs.\n\n#### **Negative Points**\n*   **Logistics/Delivery:** The delivery process failed to meet the expected timeframe, resulting in a delay.\n*   **Packaging:** The item arrived with damaged packaging, suggesting a potential failure in quality control or mishandling during transit.",
+            "usage": {
+                "promptTokenCount": 58,
+                "candidatesTokenCount": 152,
+                "totalTokenCount": 210,
+                "promptTokensDetails": [
+                    {
+                        "modality": "TEXT",
+                        "tokenCount": 58
+                    }
+                ],
+                "serviceTier": "standard"
+            },
+            "latency_seconds": 8.097,
+            "prompt_tokens": 58,
+            "output_tokens": 152,
+            "total_tokens": 210,
+            "cost_proxy": 210,
+            "observations": "Generated a detailed analysis with an executive summary, positive points, negative points, and recommendations."
+        },
+        {
+            "experiment_name": "structured",
+            "prompt": "\n    Analyze this customer feedback and return the result\n    in JSON with three fields:\n    positive_points, negative_points, and recommendation.\n\n    Customer feedback:\n    \nThe product quality is good, but delivery was delayed.\nCustomer support was helpful, although the packaging was damaged.\n\n    ",
+            "response": "```json\n{\n  \"positive_points\": [\n    \"Good product quality\",\n    \"Helpful customer support\"\n  ],\n  \"negative_points\": [\n    \"Delayed delivery\",\n    \"Damaged packaging\"\n  ],\n  \"recommendation\": \"Improve logistics and shipping processes to ensure timely delivery and better protection of the product during transit.\"\n}\n```",
+            "usage": {
+                "promptTokenCount": 64,
+                "candidatesTokenCount": 83,
+                "totalTokenCount": 147,
+                "promptTokensDetails": [
+                    {
+                        "modality": "TEXT",
+                        "tokenCount": 64
+                    }
+                ],
+                "serviceTier": "standard"
+            },
+            "latency_seconds": 2.651,
+            "prompt_tokens": 64,
+            "output_tokens": 83,
+            "total_tokens": 147,
+            "cost_proxy": 147,
+            "observations": "Generated the requested three-field JSON structure, but wrapped the JSON in a Markdown code fence."
+        }
+    ]
+}

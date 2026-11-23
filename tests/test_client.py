@@ -27,7 +27,8 @@ def test_generate_response_success(mock_post):
     ):
         result = generate_response("Explain Python.")
 
-    assert result == "Python is a programming language."
+    assert result["response"] == "Python is a programming language."
+    assert result["usage"] == {}
     mock_post.assert_called_once()
 
 
@@ -99,7 +100,8 @@ def test_generate_response_does_not_log_secrets(mock_post, caplog):
     ):
         result = generate_response(sensitive_prompt)
 
-    assert result == "Test response"
+    assert result["response"] == "Test response"
+    assert result["usage"] == {}
     assert secret_key not in caplog.text
     assert sensitive_prompt not in caplog.text
     assert "Sending Gemini API request" in caplog.text

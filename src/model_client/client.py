@@ -15,7 +15,7 @@ RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 logger = logging.getLogger(__name__)
 
 
-def generate_response(prompt: str) -> str:
+def generate_response(prompt: str) -> dict:
     """Send a prompt to Gemini and return the generated response."""
 
     api_key = os.getenv("GEMINI_API_KEY")
@@ -59,9 +59,14 @@ def generate_response(prompt: str) -> str:
                 "text"
             ]
 
+            usage_metadata = response_data.get("usageMetadata", {})
+
             logger.info("Gemini API request completed successfully.")
 
-            return generated_text
+            return {
+                "response": generated_text,
+                "usage": usage_metadata,
+            }
 
         except (
             requests.exceptions.Timeout,
